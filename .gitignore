@@ -1,0 +1,10 @@
+node_modules/
+sessions/
+sessions_web/
+group.json
+*.bak
+*.bak2
+*.bak3
+*.bak4
+session/
+session/
