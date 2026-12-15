@@ -64,7 +64,7 @@ async function start() {
   const { setGroupCommand } = require('./groupconfig')
   const main = { sock: null }
   const { startWebServer } = require('./webpair')
-  if (!global.webStarted) { global.webStarted = true; startWebServer(main, 3000, 'Lil Scott MD') }
+  if (!global.webStarted) { global.webStarted = true; startWebServer(main, process.env.PORT || 3000, 'Lil Scott MD') }
   const attach = (sock) => {
   main.sock = sock
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
