@@ -43,7 +43,7 @@ async function start() {
   require('./brand')(sock)
   require('./more').init(sock)
 
-  if (!state.creds.registered) {
+  if (!state.creds.registered && process.stdin.isTTY) {
     const num = (await ask('Your WhatsApp number (with country code): ')).replace(/\D/g, '')
     setTimeout(async () => {
       try { console.log('PAIRING CODE:', await sock.requestPairingCode(num)) }
